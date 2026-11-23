@@ -1,0 +1,25 @@
+@startuml
+
+' Classe représentant une cellule unique '
+class Cellule {}
+
+' Classe contenant toutes les règles imposées par le jeu '
+class Jeu {}
+
+' Classe représentant la grille '
+class Grille {}
+
+' Classe de gestion de lecture et d'écriture du fichier 
+class Gestion_In_Out {}
+
+' Classe fille de la classe Cellule représentant une cellule morte'
+class Cellule_Morte {}
+
+' Classe fille de la classe Cellule représentant une cellule vivante '
+class Cellule_Vivante {}
+
+Cellule <|-- Cellule_Morte
+Cellule <|-- Cellule_Vivante
+
+
+@enduml
