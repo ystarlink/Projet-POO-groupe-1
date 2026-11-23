@@ -1,25 +1,46 @@
 @startuml
 
-' Classe représentant une cellule unique '
+'classe représentant une cellule unique
 class Cellule {}
-
-' Classe contenant toutes les règles imposées par le jeu '
-class Jeu {}
-
-' Classe représentant la grille '
+'représenter l'état d'une cellule (vivante ou morte), est abstraite car on définit l'état avec les classes EtatVivant et EtatMort
+abstract class Etat {}
+'état « vivant » (symbole 1 dans les fichiers).
+class EtatVivant {}
+'état « mort » (symbole 0 dans les fichiers).
+class EtatMort {}
+'classe représentant la grille, on y stocke les cellules.
 class Grille {}
+'définit comment calculer l'état suivant d'une cellule.
+abstract class Regle {}
+'implémente les règles de Conway (naissance à 3 voisines, survie à 2 ou 3 voisines, sinon mort).
+class RegleConway {}
+'orchestre la simulation.
+class Jeu {}
+'définit l'interface.
+interface Vue {}
+'vue du jeu dans la console, écrit l'état de chaque itération dans un fichier
+class VueConsole {}
+'affiche la grille dans une fenêtre SFML
+class VueSFML {}
+'lire et écrire une grille au format imposé.
+class FichierGrille {}
 
-' Classe de gestion de lecture et d'écriture du fichier 
-class Gestion_In_Out {}
-
-' Classe fille de la classe Cellule représentant une cellule morte'
-class Cellule_Morte {}
-
-' Classe fille de la classe Cellule représentant une cellule vivante '
-class Cellule_Vivante {}
-
-Cellule <|-- Cellule_Morte
-Cellule <|-- Cellule_Vivante
-
+'Héritage
+Etat <|-- EtatVivant
+Etat <|-- EtatMort
+Regle <|-- RegleConway
+'Réalisation
+Vue <|.. VueConsole
+Vue <|.. VueSFML
+'Composition
+Jeu *-- Grille
+Grille *-- Cellule
+'Association
+Cellule --> Etat
+Jeu --> Regle
+Jeu --> Vue
+'Dépendance
+Jeu ..> FichierGrille
+VueConsole ..> FichierGrille
 
 @enduml
