@@ -1,0 +1,24 @@
+@startuml sequence
+actor Utilisateur
+participant main
+participant Jeu
+participant Grille
+participant RegleConway
+participant Vue
+
+Utilisateur -> main : lancer le programme
+main -> main : FichierGrille::charger(fichier)
+main -> Jeu : Jeu(grille, regle, vue)
+main -> Jeu : lancer(n)
+Jeu -> Vue : afficher(grille, 0)
+loop n fois
+  Jeu -> Jeu : etape()
+  loop pour chaque cellule
+    Jeu -> RegleConway : prochainEtat(grille, l, c)
+    RegleConway -> Grille : compterVoisins(l, c)
+    Grille --> RegleConway : nb voisins
+    RegleConway --> Jeu : vivante / morte
+  end
+  Jeu -> Vue : afficher(grille, generation)
+end
+@enduml
