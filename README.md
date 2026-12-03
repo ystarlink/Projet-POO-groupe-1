@@ -1,10 +1,14 @@
-# Projet POO groupe 1 
-Jeu de la vie de conway
+# Jeu de la vie
 
-le jeu de la vie se déroule dans une grille formée de 1 et de 0 , représentant une cellule vivante(1) et une cellule morte(0).
-le jeu consiste à observer un système de reproduction de cellules selon certaines règles telles que:
-    Une cellule morte possédant exactement trois voisines vivantes devient vivante.
-    Une cellule vivante possédant deux ou trois voisines vivantes reste vivante, sinon elle meurt.
+Compilation (console) :
+    g++ -std=c++17 $(ls *.cpp | grep -v VueSFML) -o jeu
 
-Nous devons constituer ce jeu en langage C++ à l'aide de classes issues de la POO.
+Compilation (avec SFML 2.x) :
+    g++ -std=c++17 -DUSE_SFML *.cpp -o jeu -lsfml-graphics -lsfml-window -lsfml-system
 
+Lancement :
+    ./jeu planeur.txt console 10
+    ./jeu planeur.txt sfml -1        (-1 = jusqu'à la fermeture de la fenêtre)
+
+Fichier : 1re ligne "hauteur largeur", puis la grille en 0/1.
+Diagrammes (PlantUML) : diagramme_*.puml -> à coller sur plantuml.com

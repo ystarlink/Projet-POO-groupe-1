@@ -1,0 +1,60 @@
+@startuml classe
+
+class Jeu {
+  - grille_ : Grille
+  - regle_ : Regle*
+  - vue_ : Vue*
+  - generation_ : int
+  + lancer(iterations : int)
+  + etape()
+}
+class Grille {
+  - hauteur_ : int
+  - largeur_ : int
+  + cellule(l : int, c : int) : Cellule&
+  + compterVoisins(l : int, c : int) : int
+}
+class Cellule {
+  - etat_ : Etat*
+  + estVivante() : bool
+  + setVivante(vivante : bool)
+  + symbole() : char
+}
+abstract class Etat {
+  + {abstract} estVivant() : bool
+  + {abstract} symbole() : char
+}
+class EtatVivant
+class EtatMort
+abstract class Regle {
+  + {abstract} prochainEtat(g : Grille, l : int, c : int) : bool
+}
+class RegleConway
+interface Vue {
+  + afficher(g : Grille, generation : int)
+  + estOuverte() : bool
+}
+class VueConsole
+class VueSFML {
+  - taille_ : int
+  - fenetre_ : RenderWindow
+}
+class FichierGrille {
+  + {static} charger(nomFichier : string) : Grille
+  + {static} sauvegarder(g : Grille, nomFichier : string)
+}
+
+Jeu *-- Grille
+Jeu --> Regle
+Jeu --> Vue
+Jeu ..> FichierGrille
+Grille *-- Cellule
+Cellule --> Etat
+Etat <|-- EtatVivant
+Etat <|-- EtatMort
+Regle <|-- RegleConway
+Vue <|.. VueConsole
+Vue <|.. VueSFML
+VueConsole ..> FichierGrille
+
+@enduml
