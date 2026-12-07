@@ -1,7 +1,11 @@
 #include "Jeu.hpp"
+#include <stdexcept>
 
 Jeu::Jeu(const Grille& grille, Regle* regle, Vue* vue)
-    : grille_(grille), regle_(regle), vue_(vue), generation_(0) {}
+    : grille_(grille), regle_(regle), vue_(vue), generation_(0) {
+    if (regle_ == nullptr || vue_ == nullptr)
+        throw std::invalid_argument("Jeu : la regle et la vue sont obligatoires");
+}
 
 void Jeu::etape() {
     Grille suivante(grille_.hauteur(), grille_.largeur());
@@ -19,3 +23,5 @@ void Jeu::lancer(int iterations) {
         vue_->afficher(grille_, generation_);
     }
 }
+
+const Grille& Jeu::grille() const { return grille_; }

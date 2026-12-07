@@ -1,4 +1,4 @@
-@startuml
+@startuml activite
 start
 :Charger la grille depuis le fichier;
 :generation = 0;
