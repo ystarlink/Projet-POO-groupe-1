@@ -1,0 +1,27 @@
+@startuml activite
+start
+:Charger la grille depuis le fichier;
+:generation = 0;
+:Afficher la grille;
+while (generation < n ET vue ouverte ?) is (oui)
+  :Créer une nouvelle grille;
+  :Pour chaque cellule, compter les voisins vivants;
+  if (Cellule vivante ?) then (oui)
+    if (2 ou 3 voisins ?) then (oui)
+      :Reste vivante;
+    else (non)
+      :Meurt;
+    endif
+  else (non)
+    if (3 voisins ?) then (oui)
+      :Naît;
+    else (non)
+      :Reste morte;
+    endif
+  endif
+  :Remplacer l'ancienne grille;
+  :generation++;
+  :Afficher la grille;
+endwhile (non)
+stop
+@enduml
