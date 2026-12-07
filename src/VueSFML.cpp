@@ -1,4 +1,4 @@
-#include "VueSFML.hpp"
+#include "../include/VueSFML.hpp"
 #include <optional>
 #include <string>
 

@@ -1,13 +1,13 @@
-#include "Menu.hpp"
+#include "../include/Menu.hpp"
 #include <iostream>
 #include <stdexcept>
-#include "FichierGrille.hpp"
-#include "Jeu.hpp"
-#include "RegleConway.hpp"
-#include "TestJeu.hpp"
-#include "VueConsole.hpp"
+#include "../include/FichierGrille.hpp"
+#include "../include/Jeu.hpp"
+#include "../include/RegleConway.hpp"
+#include "../include/TestJeu.hpp"
+#include "../include/VueConsole.hpp"
 #ifdef USE_SFML
-#include "VueSFML.hpp"
+#include "../include/VueSFML.hpp"
 #endif
 
 Menu::Menu(const std::string& fichierParDefaut) : fichierParDefaut_(fichierParDefaut) {}

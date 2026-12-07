@@ -1,5 +1,5 @@
-#include "VueConsole.hpp"
-#include "FichierGrille.hpp"
+#include "../include/VueConsole.hpp"
+#include "../include/FichierGrille.hpp"
 #include <filesystem>
 #include <iomanip>
 #include <iostream>

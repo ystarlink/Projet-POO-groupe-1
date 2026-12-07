@@ -1,4 +1,4 @@
-#include "Jeu.hpp"
+#include "../include/Jeu.hpp"
 #include <stdexcept>
 
 Jeu::Jeu(const Grille& grille, Regle* regle, Vue* vue)

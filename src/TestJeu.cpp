@@ -1,10 +1,10 @@
-#include "TestJeu.hpp"
+#include "../include/TestJeu.hpp"
 #include <cstddef>
 #include <stdexcept>
-#include "FichierGrille.hpp"
-#include "Jeu.hpp"
-#include "RegleConway.hpp"
-#include "VueMuette.hpp"
+#include "../include/FichierGrille.hpp"
+#include "../include/Jeu.hpp"
+#include "../include/RegleConway.hpp"
+#include "../include/VueMuette.hpp"
 
 namespace {
 

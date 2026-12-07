@@ -1,6 +1,6 @@
-#include "Cellule.hpp"
-#include "EtatVivant.hpp"
-#include "EtatMort.hpp"
+#include "../include/Cellule.hpp"
+#include "../include/EtatVivant.hpp"
+#include "../include/EtatMort.hpp"
 
 // Un seul objet par état, partagé par toutes les cellules
 static EtatVivant etatVivant;

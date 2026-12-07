@@ -1,6 +1,6 @@
 #include <exception>
 #include <iostream>
-#include "Menu.hpp"
+#include "../include/Menu.hpp"
 
 // Usage : ./main [fichier_par_defaut.txt]
 int main(int argc, char* argv[]) {

@@ -1,4 +1,4 @@
-#include "FichierGrille.hpp"
+#include "../include/FichierGrille.hpp"
 #include <fstream>
 #include <stdexcept>
 
