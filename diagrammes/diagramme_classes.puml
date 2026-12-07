@@ -20,6 +20,7 @@ class Jeu {
 class Grille {
   - hauteur_ : int
   - largeur_ : int
+  - cellules_ : vector<Cellule>
   + cellule(l : int, c : int) : Cellule&
   + compterVoisins(l : int, c : int) : int
   + operator==(autre : Grille) : bool
@@ -34,12 +35,20 @@ abstract class Etat {
   + {abstract} estVivant() : bool
   + {abstract} symbole() : char
 }
-class EtatVivant
-class EtatMort
+class EtatVivant {
+  + estVivant() : bool
+  + symbole() : char
+}
+class EtatMort {
+  + estVivant() : bool
+  + symbole() : char
+}
 abstract class Regle {
   + {abstract} prochainEtat(g : Grille, l : int, c : int) : bool
 }
-class RegleConway
+class RegleConway {
+  + prochainEtat(g : Grille, l : int, c : int) : bool
+}
 interface Vue {
   + afficher(g : Grille, generation : int)
   + estOuverte() : bool
@@ -47,12 +56,19 @@ interface Vue {
 class VueConsole {
   - dossierSortie_ : string
   + {static} dossierPour(fichierEntree : string) : string
+  + afficher(g : Grille, generation : int)
+  + estOuverte() : bool
 }
 class VueSFML {
   - taille_ : int
   - fenetre_ : RenderWindow
+  + afficher(g : Grille, generation : int)
+  + estOuverte() : bool
 }
-class VueMuette
+class VueMuette {
+  + afficher(g : Grille, generation : int)
+  + estOuverte() : bool
+}
 class FichierGrille {
   + {static} charger(nomFichier : string) : Grille
   + {static} sauvegarder(g : Grille, nomFichier : string)
