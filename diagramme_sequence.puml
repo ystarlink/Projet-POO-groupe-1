@@ -1,0 +1,103 @@
+@startuml sequence
+title Simulation (options 1 et 2 du menu)
+autonumber
+
+actor Utilisateur
+participant "menu : Menu" as Menu
+participant "FichierGrille" as Fichier
+participant "jeu : Jeu" as Jeu
+participant "regle : RegleConway" as Regle
+participant "grille : Grille" as Grille
+participant "vue : VueConsole\nou VueSFML" as Vue
+
+Utilisateur -> Menu : executer()
+note right of Menu
+  main() crée le Menu avec le fichier par défaut
+  (argv[1] ou "grille.txt") puis appelle executer().
+  Une saisie vide valide la valeur par défaut.
+end note
+
+loop tant que le choix n'est pas 0
+  Menu -> Utilisateur : affiche les options
+  Utilisateur --> Menu : choix
+
+  alt choix 1 (SFML) ou choix 2 (console)
+    Menu -> Utilisateur : "Fichier de la grille ?"
+    Utilisateur --> Menu : nom du fichier
+    Menu -> Fichier : charger(fichier)
+
+    alt fichier introuvable ou invalide
+      Fichier --> Menu : std::runtime_error (message précis)
+      Menu -> Utilisateur : "Erreur : ..." (retour au menu)
+    else fichier valide
+      Fichier --> Menu : grille
+      Menu -> Utilisateur : "Nombre d'itérations ?"
+      Utilisateur --> Menu : n
+
+      alt choix 2 et n < 0
+        Menu -> Utilisateur : "Erreur : n doit être >= 0" (retour au menu)
+      else cas normal
+        alt choix 2 : console
+          Menu -> Vue : VueConsole(dossierPour(fichier))
+          note right of Vue
+            Crée le dossier <fichier>_out et supprime
+            les anciens fichiers iteration_*.txt
+          end note
+        else choix 1 : SFML
+          Menu -> Vue : VueSFML(hauteur, largeur)
+        end
+        Menu -> Regle : RegleConway()
+        Menu -> Jeu : Jeu(grille, regle, vue)
+        Menu -> Jeu : lancer(n)
+        Jeu -> Vue : afficher(grille_, 0)
+        note right of Vue
+          VueConsole : affiche la grille dans le terminal
+          et l'écrit dans un fichier.
+          VueSFML : dessine la fenêtre puis fait une pause.
+        end note
+        opt vue = VueConsole
+          Vue -> Fichier : sauvegarder(grille, "<dossier>/iteration_0000.txt")
+        end
+
+        loop tant que i < n ET la vue est ouverte (n < 0 : jusqu'à la fermeture)
+          Jeu -> Vue : estOuverte()
+          Vue --> Jeu : true
+          Jeu -> Jeu : etape()
+          Jeu -> Grille : Grille(hauteur(), largeur())
+          note right of Grille
+            Crée "suivante" : on lit l'ancienne grille
+            et on écrit dans la nouvelle (double tampon).
+          end note
+          loop pour chaque cellule (l, c)
+            Jeu -> Regle : prochainEtat(grille_, l, c)
+            Regle -> Grille : compterVoisins(l, c)
+            Grille --> Regle : nombre de voisines vivantes
+            Regle -> Grille : cellule(l, c).estVivante()
+            Grille --> Regle : vivante ?
+            Regle --> Jeu : vivante à la génération suivante ?
+            Jeu -> Grille : suivante.cellule(l, c).setVivante(vivante)
+          end
+          Jeu -> Jeu : grille_ = suivante, generation_++
+          Jeu -> Vue : afficher(grille_, generation_)
+          opt vue = VueConsole
+            Vue -> Fichier : sauvegarder(grille, "<dossier>/iteration_NNNN.txt")
+          end
+        end
+
+        opt choix 2 : console
+          Menu -> Utilisateur : "Itérations écrites dans <dossier>/"
+        end
+      end
+    end
+
+  else choix 3 ou 4 : tests unitaires
+    Menu -> Menu : lancerTestsIntegres() ou lancerTestPersonnalise()
+    note right of Menu : détaillé dans diagramme_sequence_tests.puml
+
+  else choix invalide
+    Menu -> Utilisateur : "Choix invalide."
+  end
+end
+
+Menu -> Utilisateur : "Au revoir."
+@enduml
